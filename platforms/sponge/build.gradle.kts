@@ -7,14 +7,16 @@ plugins {
     id("org.spongepowered.gradle.plugin") version ("2.3.1-SNAPSHOT")
 }
 
+// SpongeAPI 22 and cloud-sponge for 26.4.1 both require Java 25.
 java {
-    // TODO: Temporary until on 26.1 - broken cloud dependency
-    disableAutoTargetJvm()
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 dependencies {
     compileOnly("org.slf4j:slf4j-api:2.0.12")
-    implementation("org.incendo:cloud-sponge:2.0.0-SNAPSHOT") {
+    implementation("org.incendo:cloud-sponge:2.1.0-mc26.4.1-SNAPSHOT") {
         exclude("io.leangen.geantyref")
     }
     implementation(project(":common"))
@@ -22,7 +24,7 @@ dependencies {
 }
 
 sponge {
-    apiVersion("17.0.0-SNAPSHOT")
+    apiVersion("22.0.0-SNAPSHOT")
     loader {
         name(PluginLoaders.JAVA_PLAIN)
         version("1.0.0-SNAPSHOT")

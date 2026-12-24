@@ -67,7 +67,7 @@ jobs:
           modrinth-id: O785bSfs
           files: release-jars/orbis-sponge-*.jar
           game-versions: |
-            >=1.21.9
+            >=26.4.1
           loaders: sponge
           version-type: release
 

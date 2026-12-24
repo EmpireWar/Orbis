@@ -52,7 +52,7 @@ Orbis aims to always support the latest version of Minecraft.
 
 For modded versions, we always target the latest version which is currently **1.21.10**.
 
-For Sponge, we currently target **API 17+ (1.21.8+)**.
+For Sponge, we currently target **API 22 (26.4.1)**.
 
 For Paper we target **1.21.4-1.21.11**.
 
