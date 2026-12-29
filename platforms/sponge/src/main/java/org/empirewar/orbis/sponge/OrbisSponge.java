@@ -68,6 +68,7 @@ public class OrbisSponge extends OrbisPlatform {
 
     private final Logger logger = LoggerFactory.getLogger("orbis");
     private final PluginContainer pluginContainer;
+    private SpongeCommands commands;
 
     public PluginContainer pluginContainer() {
         return pluginContainer;
@@ -93,7 +94,11 @@ public class OrbisSponge extends OrbisPlatform {
 
     @Listener
     public void onRegisterCommands(RegisterCommandEvent<Command.Parameterized> event) {
-        new SpongeCommands(this, event.registryHolder());
+        // This event is fired again on every reload. Cloud registers its existing commands again by
+        // itself then, and doesn't allow another manager to be created.
+        if (commands == null) {
+            commands = new SpongeCommands(this, event.registryHolder());
+        }
     }
 
     @Listener
